@@ -1,0 +1,112 @@
+ [
+    {
+      "id_venta": 101,
+      "cliente_id": 1,
+      "fecha_venta": "2023-07-10",
+      "producto": "Laptop Dell",
+      "cantidad": 1,
+      "precio_unitario": 2500000,
+      "total": 2500000,
+      "metodo_pago": "tarjeta_credito",
+      "estado_envio": "entregado"
+    },
+    {
+      "id_venta": 102,
+      "cliente_id": 2,
+      "fecha_venta": "2023-07-12",
+      "producto": "Mouse Logitech",
+      "cantidad": 2,
+      "precio_unitario": 85000,
+      "total": 170000,
+      "metodo_pago": "efectivo",
+      "estado_envio": "entregado"
+    },
+    {
+      "id_venta": 103,
+      "cliente_id": 1,
+      "fecha_venta": "2023-07-15",
+      "producto": "Teclado mecánico",
+      "cantidad": 1,
+      "precio_unitario": 320000,
+      "total": 320000,
+      "metodo_pago": "tarjeta_debito",
+      "estado_envio": "entregado"
+    },
+    {
+      "id_venta": 104,
+      "cliente_id": 4,
+      "fecha_venta": "2023-07-20",
+      "producto": "Monitor Samsung 27",
+      "cantidad": 1,
+      "precio_unitario": 980000,
+      "total": 980000,
+      "metodo_pago": "transferencia",
+      "estado_envio": "en_transito"
+    },
+    {
+      "id_venta": 105,
+      "cliente_id": 5,
+      "fecha_venta": "2023-07-22",
+      "producto": "Webcam HD",
+      "cantidad": 1,
+      "precio_unitario": 250000,
+      "total": 250000,
+      "metodo_pago": "tarjeta_credito",
+      "estado_envio": "entregado"
+    },
+    {
+      "id_venta": 106,
+      "cliente_id": 2,
+      "fecha_venta": "2023-07-25",
+      "producto": "Audífonos Sony",
+      "cantidad": 1,
+      "precio_unitario": 450000,
+      "total": 450000,
+      "metodo_pago": "efectivo",
+      "estado_envio": "entregado"
+    },
+    {
+      "id_venta": 107,
+      "cliente_id": 3,
+      "fecha_venta": "2023-07-28",
+      "producto": "SSD 1TB",
+      "cantidad": 2,
+      "precio_unitario": 380000,
+      "total": 760000,
+      "metodo_pago": "tarjeta_credito",
+      "estado_envio": "cancelado"
+    },
+    {
+      "id_venta": 108,
+      "cliente_id": 6,
+      "fecha_venta": "2023-08-01",
+      "producto": "Laptop HP",
+      "cantidad": 1,
+      "precio_unitario": 3200000,
+      "total": 3200000,
+      "metodo_pago": "transferencia",
+      "estado_envio": "pendiente"
+    },
+    {
+      "id_venta": 109,
+      "cliente_id": 4,
+      "fecha_venta": "2023-08-05",
+      "producto": "Impresora Epson",
+      "cantidad": 1,
+      "precio_unitario": 680000,
+      "total": 680000,
+      "metodo_pago": "tarjeta_debito",
+      "estado_envio": "en_transito"
+    },
+    {
+      "id_venta": 110,
+      "cliente_id": 1,
+      "fecha_venta": "2023-08-08",
+      "producto": "Cable HDMI",
+      "cantidad": 3,
+      "precio_unitario": 25000,
+      "total": 75000,
+      "metodo_pago": "efectivo",
+      "estado_envio": "entregado"
+    }
+  ]

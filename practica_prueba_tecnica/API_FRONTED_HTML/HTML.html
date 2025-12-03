@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>PRUEBA TECNICA</h1>
+        <form action="" id="formulario">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Ingrese su nombre">
+            <label for="edad">Edad</label>
+            <input type="number" id="edad" placeholder="ingrese su edad">
+            <label for="correo">Correo Electronico</label>
+            <input type="text" id="correo" placeholder="ingrese su correo electronico personal">
+            <button type="submit">Enviar Informacion</button>
+        </form>  
+
+        <div>
+            <h4>Lista de registrados</h4>
+            <ul id="lista"></ul>
+        </div>
+    </div>
+
+    <script>
+        const formulario = document.getElementById("formulario"); 
+        const listado = document.getElementById("lista");
+        let editarUsuario = null
+
+        async function listar(){
+            const res = await fetch('http://localhost:5000/usuarios');
+            const data = await res.json();
+            listado.innerHTML = "";
+
+            data.forEach(u => {
+                const li = document.createElement('li');
+                li.textContent = `${u.nombre} - ${u.correo} - ${u.edad} años`;
+
+
+                const editar = document.createElement('button')
+                editar.textContent ="editar"
+                editar.onclick = () => {
+                       document.getElementById('nombre').value = u.nombre;
+                       document.getElementById('edad').value = u.edad;
+                       document.getElementById('correo').value = u.correo;
+                       editarUsuario = u;
+                }
+
+                const eliminar = document.createElement('button')
+                eliminar.textContent ="Eliminar"
+                eliminar.onclick = async () => {
+                    try {
+                        const res = await fetch(`http://localhost:5000/usuarios/${u.correo}`, {
+                            method: 'DELETE',
+                        });
+                        if (!res.ok) {
+                            const error = await res.json();
+                            alert(`Error: ${error.detail}`);
+                            return;
+                        }
+                        const usuario = await res.json();
+                        alert(`Usuario eliminado`);
+                        formulario.reset();
+                       
+                        listar();
+                    } catch (err) {
+                        console.error("Error en la petición:", err);
+                        alert("No se pudo eliminar el usuario. Revisa la consola.");
+                    }
+                     
+                }
+                li.appendChild(editar)
+                li.appendChild(eliminar);
+                listado.appendChild(li);
+               
+            });
+        }
+
+        listar(); 
+
+        formulario.addEventListener('submit', async function(event){
+            event.preventDefault();
+
+            const nombre = document.getElementById('nombre').value;
+            const edad = parseInt(document.getElementById('edad').value);
+            const correo = document.getElementById('correo').value;
+
+            if(!correo || !nombre || !edad){
+                alert("Todos los campos son requeridos");
+                return;  
+            }
+
+            if(!correo.includes('@')){
+                alert("El correo debe incluir '@'");
+                return; 
+            }
+
+            try {
+                const ulr = editarUsuario ?  `http://localhost:5000/usuarios/${editarUsuario.correo}` : 'http://localhost:5000/usuarios';
+                const metodo = editarUsuario ?  'PUT': 'POST';
+                const res = await fetch(ulr, {
+                    method: metodo,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre, correo, edad })
+                });
+
+                if (!res.ok) {
+                    const error = await res.json();
+                    alert(`Error: ${error.detail}`);
+                    return;
+                }
+
+                const usuario = await res.json();
+                alert(`Usuario registrado:\nNombre: ${usuario.nombre}\nEdad: ${usuario.edad}\nCorreo: ${usuario.correo}`);
+                formulario.reset();
+                listar();
+            } catch (err) {
+                console.error("Error en la petición:", err);
+                alert("No se pudo registrar el usuario. Revisa la consola.");
+            }
+        });
+    </script>
+</body>
+</html>

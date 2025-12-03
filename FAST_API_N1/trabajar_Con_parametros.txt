@@ -1,0 +1,64 @@
+#TODO: Dependencias que abarca todas las rutas
+def dependency1():
+    print("Dependencia global 1")
+
+
+def dependency2():
+    print("Dependencia global 2")
+
+
+app = FastAPI(dependencies=[Depends(dependency1), Depends(dependency2)])
+
+
+
+
+
+
+# TODO: Esta es otra forma de pasar parametros COMUNES
+def common_params(start_date: str, end_date: str):
+    return {"start_date": start_date, "end_date": end_date}
+
+CommonDep = Annotated[dict, Depends(common_params)]
+
+
+@app.get('/users')
+def get_users(
+        country: Annotated[str, Query(max_length=10)],
+        commos: CommonDep):
+    """
+    Obtener usuarios creados en cierta fecha
+    """
+    return f"Usuarios creados en {commos["start_date"]}, {country}"
+
+
+@app.get('/customer')
+def get_customer(commos: CommonDep):
+    """
+    Obtener Clientes creados en cierta fecha
+    """
+    return f"Clientes creados en {commos["start_date"]}"
+
+
+#TODO: Cuando la dependencia la hacemos mediante clases
+class CommonDep:
+    def __init__(self, start_date: str, end_date: str) -> None:
+        self.start_date = start_date
+        self.end_date = end_date
+
+
+@app.get('/users')
+def get_users(
+        country: Annotated[str, Query(max_length=10)],
+        commos: CommonDep = Depends(CommonDep)):
+    """
+    Obtener usuarios creados en cierta fecha
+    """
+    return f"Usuarios creados en {commos.start_date} nacido en  {country}"
+
+
+@app.get('/customer')
+def get_customer(commos: CommonDep = Depends()): #como tiene el mismo nombre podemos omitirlo dentro del parentesis
+    """
+    Obtener Clientes creados en cierta fecha
+    """
+    return f"Clientes creados en {commos.end_date}"

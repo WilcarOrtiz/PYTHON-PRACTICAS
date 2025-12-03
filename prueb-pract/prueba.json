@@ -1,0 +1,85 @@
+[
+  {
+    "order_id": 1001,
+    "order_date": "2024-09-01",
+    "store": "Bogotá Centro",
+    "customer": {
+      "customer_id": 501,
+      "name": "Laura Rodríguez",
+      "country": "Colombia"
+    },
+    "items": [
+      {
+        "item_id": 201,
+        "item_name": "Laptop HP 250",
+        "category": "Computadores",
+        "unit_price": 2500,
+        "quantity": 1
+      },
+      {
+        "item_id": 202,
+        "item_name": "Mouse Logitech",
+        "category": "Accesorios",
+        "unit_price": 100,
+        "quantity": 2
+      }
+    ],
+    "payment": {
+      "method": "Credit Card",
+      "bank": "Bancolombia"
+    }
+  },
+  {
+    "order_id": 1002,
+    "order_date": "2024-09-02",
+    "store": "Medellín Sur",
+    "customer": {
+      "customer_id": 502,
+      "name": "Carlos Gómez",
+      "country": "Colombia"
+    },
+    "items": [
+      {
+        "item_id": 203,
+        "item_name": "Monitor Samsung 24”",
+        "category": "Pantallas",
+        "unit_price": 800,
+        "quantity": 1
+      }
+    ],
+    "payment": {
+      "method": "Cash",
+      "bank": null
+    }
+  },
+  {
+    "order_id": 1003,
+    "order_date": "2024-09-03",
+    "store": "Cali Norte",
+    "customer": {
+      "customer_id": 503,
+      "name": "Ana Torres",
+      "country": "Ecuador"
+    },
+    "items": [
+      {
+        "item_id": 202,
+        "item_name": "Mouse Logitech",
+        "category": "Accesorios",
+        "unit_price": 100,
+        "quantity": 3
+      },
+      {
+        "item_id": 204,
+        "item_name": "Teclado Redragon",
+        "category": "Accesorios",
+        "unit_price": 150,
+        "quantity": 1
+      }
+    ],
+    "payment": {
+      "method": "Debit Card",
+      "bank": "Banco Pichincha"
+    }
+  }
+]

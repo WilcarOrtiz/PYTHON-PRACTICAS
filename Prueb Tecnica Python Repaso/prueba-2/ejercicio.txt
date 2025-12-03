@@ -1,0 +1,55 @@
+Lectura
+
+Carga ambos archivos JSON usando json.load() y pd.DataFrame().
+
+2. Limpieza
+
+Convierte la columna producto a minúsculas y elimina espacios.
+
+Cambia los nombres de las columnas para que ambas tablas tengan la misma clave: id_cliente.
+
+Filtra solo los clientes activos.
+
+3. Transformación
+
+Une (merge) los DataFrames por id_cliente.
+
+Crea la columna total_venta = cantidad * precio_unitario.
+
+Filtra solo las ventas con total_venta > 500000.
+
+Elimina posibles duplicados en el DataFrame.
+
+Crea una tabla resumen que muestre:
+
+Total vendido por ciudad (groupby + sum)
+
+Cantidad de ventas por producto (groupby + count)
+
+Promedio de venta por cliente (groupby + mean)
+
+4. Exportación
+
+Exporta el DataFrame limpio completo a ventas_limpias.csv.
+
+Exporta los resúmenes a archivos separados:
+
+resumen_por_ciudad.csv
+
+resumen_por_producto.csv
+
+resumen_por_cliente.csv
+
+5. Bonus (Opcional)
+
+Agrega una columna categoria basada en el producto:
+
+Celular, Portátil → “Electrónica”
+
+Tablet → “Gadgets”
+
+Audífonos → “Accesorios”
+
+Cámara → “Fotografía”
+
+Exporta un CSV filtrado solo con ventas de “Electrónica”.

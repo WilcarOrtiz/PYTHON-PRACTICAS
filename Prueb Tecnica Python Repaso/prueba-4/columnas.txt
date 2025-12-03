@@ -1,0 +1,101 @@
+(venv) PS C:\Users\ortiz\Desktop\Prueb Tecnica Python Repaso\prueba-4> python practica.py
+Index(['id', 'title', 'description', 'category', 'price', 'discountPercentage',
+       'rating', 'stock', 'tags', 'brand', 'sku', 'weight', 'dimensions',
+       'warrantyInformation', 'shippingInformation', 'availabilityStatus',
+       'reviews', 'returnPolicy', 'minimumOrderQuantity', 'meta', 'images',
+       'thumbnail'],
+      dtype='object')
+===========
+Index(['id', 'products', 'total', 'discountedTotal', 'userId', 'totalProducts',
+       'totalQuantity'],
+      dtype='object')
+===========
+Index(['id', 'firstName', 'lastName', 'maidenName', 'age', 'gender', 'email',
+       'phone', 'username', 'password', 'birthDate', 'image', 'bloodGroup',
+       'height', 'weight', 'eyeColor', 'hair', 'ip', 'address', 'macAddress',
+       'university', 'bank', 'company', 'ein', 'ssn', 'userAgent', 'crypto',
+       'role'],
+      dtype='object')
+(venv) PS C:\Users\ortiz\Desktop\Prueb Tecnica Python Repaso\prueba-4> 
+
+
+____________________________
+
+1️⃣ Limpieza y transformación básica (Python / pandas)
+a) Products
+
+Elimina columnas que no vas a usar (meta, images, thumbnail).
+
+Convierte price y discountPercentage a float.
+
+Calcula el precio final con descuento:
+
+products['final_price'] = products['price'] * (1 - products['discountPercentage']/100)
+
+b) Carts / Purchases
+
+Expande la columna products que es lista de productos por carrito.
+
+Crea una tabla purchase_products con:
+
+purchase_id
+
+product_id
+
+quantity (si viene en la lista o cuenta apariciones)
+
+c) Users
+
+Limpieza de columnas no esenciales: password, ssn, etc.
+
+Genera una tabla purchases relacionando userId con cada carrito.
+
+2️⃣ Merges / joins (Python)
+
+Merge carts con products para obtener el precio final de cada producto.
+
+Merge carts con users para saber qué usuario hizo qué compra.
+
+Calcula total por compra: sum(final_price * quantity).
+
+💡 Esto simula exactamente tu prueba técnica.
+
+3️⃣ Análisis y consultas tipo SQL (puedes usar pandas o SQL directamente)
+
+Algunas ideas:
+
+Ventas por categoría
+
+merged = carts_products.merge(products[['id','category','final_price']], left_on='product_id', right_on='id')
+ventas_por_categoria = merged.groupby('category')['quantity'].sum()
+
+
+Usuarios con más compras
+
+usuarios_top = carts.groupby('userId')['totalProducts'].sum().sort_values(ascending=False)
+
+
+Productos más vendidos
+
+productos_top = merged.groupby('title')['quantity'].sum().sort_values(ascending=False)
+
+
+Promedio de gasto por usuario
+
+gasto_usuario = merged.groupby('userId').apply(lambda x: (x['final_price']*x['quantity']).sum())
+
+4️⃣ Ejercicios extra para practicar ETL completo
+
+Crea tus tablas relacionales (products, purchases, purchase_products) en SQLite o PostgreSQL.
+
+Inserta los datos limpios usando to_sql() de pandas.
+
+Haz consultas SQL para calcular:
+
+Total vendido por categoría
+
+Usuarios que gastaron más de X
+
+Productos más vendidos
+
+Cantidad de compras por usuario
